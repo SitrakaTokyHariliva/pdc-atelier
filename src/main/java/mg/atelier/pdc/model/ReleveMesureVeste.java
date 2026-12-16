@@ -1,5 +1,7 @@
 package mg.atelier.pdc.model;
 
+import java.time.LocalDate;
+
 public class ReleveMesureVeste extends ReleveMesure {
 	private Double tourDePoitrine;
 	private Double tourDeTaille;
@@ -11,27 +13,14 @@ public class ReleveMesureVeste extends ReleveMesure {
 	private Double tourDeBiceps;
 	private Double tourDePoignet;
 	private Double profondeurDEmmanchure;
-	private Double tourDuCoup;
+	private Double tourDuCou;
 	
 	public ReleveMesureVeste() {
-		
+		super();
 	}
 
-	public ReleveMesureVeste(Double tourDePoitrine, Double tourDeTaille, Double largeurEpaule, Double largeurDos,
-			Double longueurDeVeste, Double longueurDevant, Double longueurDeManche, Double tourDeBiceps,
-			Double tourDePoignet, Double profondeurDEmmanchure, Double tourDuCoup) {
-		super();
-		this.tourDePoitrine = tourDePoitrine;
-		this.tourDeTaille = tourDeTaille;
-		this.largeurEpaule = largeurEpaule;
-		this.largeurDos = largeurDos;
-		this.longueurDeVeste = longueurDeVeste;
-		this.longueurDevant = longueurDevant;
-		this.longueurDeManche = longueurDeManche;
-		this.tourDeBiceps = tourDeBiceps;
-		this.tourDePoignet = tourDePoignet;
-		this.profondeurDEmmanchure = profondeurDEmmanchure;
-		this.tourDuCoup = tourDuCoup;
+	public ReleveMesureVeste(LocalDate dateReleve, String commentaire) {
+		super(dateReleve, commentaire);
 	}
 	
 	@Override
@@ -119,12 +108,12 @@ public class ReleveMesureVeste extends ReleveMesure {
 		this.profondeurDEmmanchure = profondeurDEmmanchure;
 	}
 
-	public Double getTourDuCoup() {
-		return tourDuCoup;
+	public Double getTourDuCou() {
+		return tourDuCou;
 	}
 
-	public void setTourDuCoup(Double tourDuCoup) {
-		this.tourDuCoup = tourDuCoup;
+	public void setTourDuCou(Double tourDuCou) {
+		this.tourDuCou = tourDuCou;
 	}
 
 	@Override
@@ -133,7 +122,7 @@ public class ReleveMesureVeste extends ReleveMesure {
 				+ ", largeurEpaule=" + largeurEpaule + ", largeurDos=" + largeurDos + ", longueurDeVeste="
 				+ longueurDeVeste + ", longueurDevant=" + longueurDevant + ", longueurDeManche=" + longueurDeManche
 				+ ", tourDeBiceps=" + tourDeBiceps + ", tourDePoignet=" + tourDePoignet + ", profondeurDEmmanchure="
-				+ profondeurDEmmanchure + ", tourDuCoup=" + tourDuCoup + "]";
+				+ profondeurDEmmanchure + ", tourDuCou=" + tourDuCou + "]";
 	}
 	
 	

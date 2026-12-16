@@ -3,6 +3,7 @@ package mg.atelier.pdc.model;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 
@@ -25,14 +26,15 @@ public class Commande {
 	}
 	
 	public Commande(Client client, LocalDate dateCommande, LocalDate dateLivraisonPrevue, BigDecimal montantTotal, BigDecimal acompteVerse) {
-		if (client == null) {
-			throw new IllegalArgumentException("Une commande doit etre rattache a un client.");
+		if (client == null || dateCommande == null || dateLivraisonPrevue == null
+                || montantTotal == null || acompteVerse == null) {
+            throw new IllegalArgumentException("Aucun parametre obligatoire de la commande ne peut etre null.");
 		}
 		if (dateLivraisonPrevue.isBefore(dateCommande)) {
 			throw new IllegalArgumentException("La date de livraison ne peut pas etre avant la date de commande");
 		}
-		if (montantTotal.compareTo(BigDecimal.ZERO) < 0 || acompteVerse.compareTo(montantTotal) > 0) {
-			throw new IllegalArgumentException("Montants financiens incoherents");
+		if (montantTotal.compareTo(BigDecimal.ZERO) < 0 || acompteVerse.compareTo(montantTotal) > 0 || acompteVerse.compareTo(BigDecimal.ZERO) <0) {
+			throw new IllegalArgumentException("Montants financiers incoherents");
 		}
 		
 		this.client = client;
@@ -54,7 +56,42 @@ public class Commande {
 	public BigDecimal calculerResteAPayer() {
 		return this.montantTotal.subtract(this.acompteVerse);
 	}
-
+	
+	public void mettreEnAttente() {
+		if (this.releves.isEmpty()) {
+			throw new IllegalStateException("Impossible de lancer la fabrication sans aucune mesure prise");
+		}
+		this.statut = StatutCommande.EN_ATTENTE;
+		
+	}
+	
+	public void lancerRealisation() {
+		if (this.statut != StatutCommande.EN_ATTENTE) {
+			throw new IllegalStateException("Seul une commande en attente peut passer en realisation");
+		}
+		
+		this.statut = StatutCommande.EN_REALISATION;
+	}
+	
+	public void marquerLivre() {
+		if (this.statut != StatutCommande.PRET) {
+			throw new IllegalStateException("Une commande doit etre PRET avant d'etre remise");
+		}
+		
+		if (this.calculerResteAPayer().compareTo(BigDecimal.ZERO) > 0 ) {
+			throw new IllegalStateException("Le solde n'est pas entierement regle.");
+		}
+		this.statut = StatutCommande.LIVRE;
+	}
+	
+	public void annuler() {
+		if (this.statut == StatutCommande.LIVRE) {
+			throw new IllegalStateException("Impossible d'annuler une commande deja livre");
+		}
+		this.statut = StatutCommande.ANNULE;
+	}
+	
+	
 	public Long getId() {
 		return id;
 	}
@@ -72,7 +109,7 @@ public class Commande {
 	}
 
 	public List<ReleveMesure> getReleves() {
-		return releves;
+		return Collections.unmodifiableList(this.releves);
 	}
 
 	public void setReleves(List<ReleveMesure> releves) {

@@ -11,9 +11,8 @@ public abstract class ReleveMesure {
 		
 	}
 
-	public ReleveMesure(Long id, LocalDate dateReleve, String commentaire) {
+	public ReleveMesure(LocalDate dateReleve, String commentaire) {
 		super();
-		this.id = id;
 		this.dateReleve = dateReleve;
 		this.commentaire = commentaire;
 	}

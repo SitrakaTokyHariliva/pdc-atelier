@@ -1,5 +1,7 @@
 package mg.atelier.pdc.model;
 
+import java.time.LocalDate;
+
 public class ReleveMesurePantalon extends ReleveMesure {
 	
 	private Double tourDeCeinture;
@@ -14,23 +16,13 @@ public class ReleveMesurePantalon extends ReleveMesure {
 	
 	
 	public ReleveMesurePantalon() {
-		
+		super();
 	}
 
 
-	public ReleveMesurePantalon(Double tourDeCeinture, Double tourDeBassin, Double longueurExterieur,
-			Double longueurEntrejambe, Double fourche, Double tourDeCuisse, Double tourDeGenou, Double tourDeMollet,
-			Double largeurBasDePantalon) {
-		super();
-		this.tourDeCeinture = tourDeCeinture;
-		this.tourDeBassin = tourDeBassin;
-		this.longueurExterieur = longueurExterieur;
-		this.longueurEntrejambe = longueurEntrejambe;
-		this.fourche = fourche;
-		this.tourDeCuisse = tourDeCuisse;
-		this.tourDeGenou = tourDeGenou;
-		this.tourDeMollet = tourDeMollet;
-		this.largeurBasDePantalon = largeurBasDePantalon;
+	public ReleveMesurePantalon(LocalDate dateReleve, String commentaire) {
+		super(dateReleve, commentaire);
+
 	}
 	
 	@Override

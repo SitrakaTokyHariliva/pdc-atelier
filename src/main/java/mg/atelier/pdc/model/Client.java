@@ -9,9 +9,8 @@ public class Client {
 
 	public Client() {}
 	
-	public Client(Long id, String nom, String telephone) {
+	public Client(String nom, String telephone) {
 		super();
-		this.id = id;
 		this.nom = nom;
 		this.telephone = telephone;
 	}
