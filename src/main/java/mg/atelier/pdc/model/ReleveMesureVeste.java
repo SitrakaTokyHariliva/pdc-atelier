@@ -126,6 +126,15 @@ public class ReleveMesureVeste extends ReleveMesure {
 	public void setTourDuCoup(Double tourDuCoup) {
 		this.tourDuCoup = tourDuCoup;
 	}
+
+	@Override
+	public String toString() {
+		return "ReleveMesureVeste [tourDePoitrine=" + tourDePoitrine + ", tourDeTaille=" + tourDeTaille
+				+ ", largeurEpaule=" + largeurEpaule + ", largeurDos=" + largeurDos + ", longueurDeVeste="
+				+ longueurDeVeste + ", longueurDevant=" + longueurDevant + ", longueurDeManche=" + longueurDeManche
+				+ ", tourDeBiceps=" + tourDeBiceps + ", tourDePoignet=" + tourDePoignet + ", profondeurDEmmanchure="
+				+ profondeurDEmmanchure + ", tourDuCoup=" + tourDuCoup + "]";
+	}
 	
 	
 

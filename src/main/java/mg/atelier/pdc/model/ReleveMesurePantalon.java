@@ -127,6 +127,15 @@ public class ReleveMesurePantalon extends ReleveMesure {
 	public void setLargeurBasDePantalon(Double largeurBasDePantalon) {
 		this.largeurBasDePantalon = largeurBasDePantalon;
 	}
+
+
+	@Override
+	public String toString() {
+		return "ReleveMesurePantalon [tourDeCeinture=" + tourDeCeinture + ", tourDeBassin=" + tourDeBassin
+				+ ", longueurExterieur=" + longueurExterieur + ", longueurEntrejambe=" + longueurEntrejambe
+				+ ", fourche=" + fourche + ", tourDeCuisse=" + tourDeCuisse + ", tourDeGenou=" + tourDeGenou
+				+ ", tourDeMollet=" + tourDeMollet + ", largeurBasDePantalon=" + largeurBasDePantalon + "]";
+	}
 	
 	
 		
