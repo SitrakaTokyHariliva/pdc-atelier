@@ -14,6 +14,7 @@ public class Commande {
 	private List<ReleveMesure> releves = new ArrayList<>();
 	private LocalDate dateCommande;
 	private LocalDate dateLivraisonPrevue;
+	private LocalDate dateLivraisonDefinitive;
 	private BigDecimal montantTotal;
 	private BigDecimal acompteVerse;
 	private StatutCommande statut;
@@ -57,10 +58,32 @@ public class Commande {
 		return this.montantTotal.subtract(this.acompteVerse);
 	}
 	
+	public void encaisserSoldeRestant(BigDecimal montant) {
+		if (montant == null || montant.compareTo(BigDecimal.ZERO) <= 0) {
+			throw new IllegalArgumentException("Montant financier incoherent");
+		}
+		
+		if (this.calculerResteAPayer().compareTo(montant) !=0 ) {
+			throw new IllegalArgumentException("Le montant doit exactement correspondre au solde restant");
+		}
+		this.acompteVerse = this.acompteVerse.add(montant);
+	}
+	
+	public void mettreReleveMesure() {
+		if (this.client == null || this.statut != StatutCommande.ENREGISTREMENT) {
+			throw new IllegalStateException("Impossible de passer au releve mesure sans client enregistre");
+		}
+		this.statut = StatutCommande.RELEVE_MESURE; 
+	}
+	
 	public void mettreEnAttente() {
 		if (this.releves.isEmpty()) {
 			throw new IllegalStateException("Impossible de lancer la fabrication sans aucune mesure prise");
 		}
+		if (this.statut != StatutCommande.RELEVE_MESURE) {
+			throw new IllegalStateException("Seul une commande en releve mesure peut passer en attente");
+		}
+		
 		this.statut = StatutCommande.EN_ATTENTE;
 		
 	}
@@ -73,7 +96,26 @@ public class Commande {
 		this.statut = StatutCommande.EN_REALISATION;
 	}
 	
-	public void marquerLivre() {
+	public void marquerPret() {
+		if (this.statut != StatutCommande.EN_REALISATION && this.statut != StatutCommande.RETOUCHE) {
+			throw new IllegalStateException("Seul une commande en realisation ou en retouche peut etre en pret");
+		}
+		this.statut = StatutCommande.PRET;
+	}
+	
+	public void marquerRetouche() {
+		if (this.statut != StatutCommande.PRET) {
+			throw new IllegalStateException("Seul une commande prete peut etre retouchee");
+		}
+		this.statut = StatutCommande.RETOUCHE;
+	}
+	
+	public void marquerLivre(LocalDate dateLivraisonDefinitive) {
+		if(dateLivraisonDefinitive == null) {
+			throw new IllegalArgumentException("Impossible d'enregistrer la livraison sans date");
+		}
+		
+		
 		if (this.statut != StatutCommande.PRET) {
 			throw new IllegalStateException("Une commande doit etre PRET avant d'etre remise");
 		}
@@ -81,7 +123,13 @@ public class Commande {
 		if (this.calculerResteAPayer().compareTo(BigDecimal.ZERO) > 0 ) {
 			throw new IllegalStateException("Le solde n'est pas entierement regle.");
 		}
+		
+		if (dateLivraisonDefinitive.isBefore(this.dateCommande)) {
+			throw new IllegalStateException("La date de livraison définitive ne peut pas procéder la date de commande");
+		}
+		
 		this.statut = StatutCommande.LIVRE;
+		this.dateLivraisonDefinitive = dateLivraisonDefinitive;
 	}
 	
 	public void annuler() {
@@ -156,11 +204,20 @@ public class Commande {
 		this.statut = statut;
 	}
 
+	public LocalDate getDateLivraisonDefinitive() {
+		return dateLivraisonDefinitive;
+	}
+
+	public void setDateLivraisonDefinitive(LocalDate dateLivraisonDefinitive) {
+		this.dateLivraisonDefinitive = dateLivraisonDefinitive;
+	}
+
 	@Override
 	public String toString() {
 		return "Commande [id=" + id + ", client=" + client + ", releves=" + releves + ", dateCommande=" + dateCommande
-				+ ", dateLivraisonPrevue=" + dateLivraisonPrevue + ", montantTotal=" + montantTotal + ", acompteVerse="
-				+ acompteVerse + ", statut=" + statut + "]";
+				+ ", dateLivraisonPrevue=" + dateLivraisonPrevue + ", dateLivraisonDefinitive="
+				+ dateLivraisonDefinitive + ", montantTotal=" + montantTotal + ", acompteVerse=" + acompteVerse
+				+ ", statut=" + statut + "]";
 	}
 	
 	
