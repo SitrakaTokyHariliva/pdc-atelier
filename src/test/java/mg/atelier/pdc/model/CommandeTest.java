@@ -76,21 +76,23 @@ class CommandeTest {
 		pantalon.setTourDeCuisse(23.5);
 		pantalon.setTourDeGenou(12.4);
 		pantalon.setTourDeMollet(18.0);
-		
+
 		commandeA.ajouterReleve(pantalon);
 		commandeA.ajouterReleve(veste);
+		commandeA.mettreReleveMesure();
 		commandeA.mettreEnAttente();
 		commandeA.lancerRealisation();
-
+		commandeA.marquerPret();
+		commandeA.encaisserSoldeRestant(new BigDecimal("60000.00"));
+		commandeA.marquerLivre(LocalDate.of(2026, 12, 31));
 		
 		assertEquals(2, commandeA.getReleves().size());
 		assertEquals("PANTALON", commandeA.getReleves().get(0).getCategorie());
 		assertEquals("VESTE", commandeA.getReleves().get(1).getCategorie());
-		assertEquals(StatutCommande.EN_REALISATION, commandeA.getStatut());
+		assertEquals(StatutCommande.LIVRE, commandeA.getStatut());
 		
-		commandeA.annuler();
-		assertEquals(StatutCommande.ANNULE, commandeA.getStatut());
 	}
+	
 	
 
 }
