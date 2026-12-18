@@ -43,7 +43,7 @@ public class InMemoryCommandeDao implements CommandeDao{
 	public List<Commande> listerParClient(Long clientId) {
 		List<Commande> commandeClient = new ArrayList<>();
 		for (Commande c: table.values()) {
-			if (c.getClient() != null || Objects.equals(c.getClient().getId(), clientId)) {
+			if (c.getClient() != null && Objects.equals(c.getClient().getId(), clientId)) {
 				commandeClient.add(c);
 			}
 		}
@@ -54,7 +54,7 @@ public class InMemoryCommandeDao implements CommandeDao{
 	public List<Commande> listerParStatut(StatutCommande statut) {
 		List<Commande> commandeStatut = new ArrayList<>();
 		for (Commande c: table.values()) {
-			if (c.getStatut().equals(statut)){
+			if (Objects.equals(statut, c.getStatut())) {
 				commandeStatut.add(c);
 			}
 		}
