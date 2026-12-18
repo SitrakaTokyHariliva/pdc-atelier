@@ -220,7 +220,4 @@ public class Commande {
 				+ ", statut=" + statut + "]";
 	}
 	
-	
-	
-
 }
