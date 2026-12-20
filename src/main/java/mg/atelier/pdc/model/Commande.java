@@ -21,7 +21,7 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(name = "commande")
+@Table(name = "commandes")
 public class Commande {
 
 	@Id
@@ -33,7 +33,7 @@ public class Commande {
 	private Client client;
 	
 	@OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-	@JoinColumn(name = "dossier_id")
+	@JoinColumn(name = "commande_id")
 	private List<ReleveMesure> releves = new ArrayList<>();
 	
 	@Column(nullable = false)
