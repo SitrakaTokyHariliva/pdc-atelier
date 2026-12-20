@@ -2,6 +2,14 @@ package mg.atelier.pdc.model;
 
 import java.time.LocalDate;
 
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+
+
+@Entity
+@Table(name = "releves_veste")
+@DiscriminatorValue("VESTE")
 public class ReleveMesureVeste extends ReleveMesure {
 	private Double tourDePoitrine;
 	private Double tourDeTaille;
