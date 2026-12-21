@@ -22,7 +22,7 @@ import mg.atelier.pdc.model.Commande;
 import mg.atelier.pdc.model.ReleveMesureVeste;
 import mg.atelier.pdc.model.StatutCommande;
 
-public class AtelierServiceTest {
+class AtelierServiceTest {
 
 	private AtelierService service;
 	
