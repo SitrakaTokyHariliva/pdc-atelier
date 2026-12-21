@@ -20,7 +20,7 @@ public interface CommandeDao {
 	List<Commande> listerParStatut(StatutCommande statut);
 	List<Commande> listerParDateCommande(LocalDate dateCommande);
 	List<Commande> listerParDatePrevueLivraison(LocalDate datePrevueLivraison);
-	List<Commande> listerParDateLivraisonDefinitive(LocalDate dateLivraisonDefinitif);
+	List<Commande> listerParDateLivraisonDefinitive(LocalDate dateLivraisonDefinitive);
 	
 	void supprimerParId(Long id);
 }
