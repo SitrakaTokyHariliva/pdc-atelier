@@ -33,7 +33,7 @@
 
 		<properties>
 			<property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
-			<property name="jakarta.persistence.jdbc.url" value="jdbc:h2:file:./data/atelier_db;AUTO_SERVER=TRUE"/>
+			<property name="jakarta.persistence.jdbc.url" value="jdbc:h2:file:~/pdc_atelier_data/atelier_db;AUTO_SERVER=TRUE"/>
 			<property name="jakarta.persistence.jdbc.user" value="sa"/>
 			<property name="jakarta.persistence.jdbc.password" value=""/>
 
